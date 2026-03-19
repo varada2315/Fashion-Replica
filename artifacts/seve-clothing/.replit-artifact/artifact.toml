@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SÈVE Clothing Store"
+version = "1.0.0"
+id = "artifacts/seve-clothing"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18155
+
+[services.development]
+run = "pnpm --filter @workspace/seve-clothing run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/seve-clothing", "run", "build" ]
+publicDir = "artifacts/seve-clothing/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18155"
+BASE_PATH = "/"
