@@ -194,7 +194,7 @@ export default function Home() {
           >
             {[
               { name: "Pure Blanc Blazer", category: "Tailoring", price: "€450", img: "https://images.unsplash.com/photo-1618932260643-eee4a2f652a6?q=80&w=800" },
-              { name: "Sculptor Knit", category: "Knitwear", price: "€290", img: "https://images.unsplash.com/photo-1591369822096-11115560b263?q=80&w=800", offset: true },
+              { name: "Sculptor Knit", category: "Knitwear", price: "€290", img: "https://images.unsplash.com/photo-1584736286279-5d85a96e67e1?q=80&w=800", offset: true },
               { name: "Autumn Dusk Coat", category: "Outerwear", price: "€850", img: "https://images.unsplash.com/photo-1550639525-c97d455acf70?q=80&w=800" },
               { name: "Noir Silk Trousers", category: "Bottoms", price: "€320", img: "https://images.unsplash.com/photo-1584273143981-41c073dfe8f8?q=80&w=800" },
               { name: "Linen Overlay", category: "Tops", price: "€180", img: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?q=80&w=800", offset: true },
