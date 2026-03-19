@@ -8,17 +8,23 @@ export function Footer() {
           <div className="md:col-span-1">
             <h2 className="text-3xl font-serif tracking-[0.1em] uppercase mb-6">SÈVE</h2>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              Haute couture and luxury garments crafted with intentional design, superior materials, and ethical practices in our Parisian atelier.
+              Luxury Indian fashion crafted with intentional design, superior handloom textiles, and direct artisan partnerships across India.
             </p>
+            <p className="text-xs text-muted-foreground mt-4">Mumbai · Delhi · Bangalore · Jaipur</p>
           </div>
-          
+
           <div>
             <h3 className="text-xs uppercase tracking-widest font-semibold mb-6">Explore</h3>
             <ul className="space-y-4">
-              {['Collections', 'New Arrivals', 'Accessories', 'Atelier'].map((item) => (
-                <li key={item}>
-                  <Link href={`/${item.toLowerCase().replace(' ', '-')}`} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    {item}
+              {[
+                { label: "Collections", href: "/collection" },
+                { label: "New Arrivals", href: "/collection" },
+                { label: "Sarees", href: "/collection" },
+                { label: "Bridal Edit", href: "/collection" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -28,10 +34,15 @@ export function Footer() {
           <div>
             <h3 className="text-xs uppercase tracking-widest font-semibold mb-6">About</h3>
             <ul className="space-y-4">
-              {['Our Story', 'Sustainability', 'Press', 'Careers'].map((item) => (
-                <li key={item}>
-                  <Link href={`/${item.toLowerCase().replace(' ', '-')}`} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    {item}
+              {[
+                { label: "Our Story", href: "/about" },
+                { label: "Artisan Partners", href: "/about" },
+                { label: "Press", href: "/press" },
+                { label: "Sustainability", href: "/about" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -41,10 +52,15 @@ export function Footer() {
           <div>
             <h3 className="text-xs uppercase tracking-widest font-semibold mb-6">Assistance</h3>
             <ul className="space-y-4">
-              {['Contact Us', 'Shipping & Returns', 'Size Guide', 'FAQ'].map((item) => (
-                <li key={item}>
-                  <Link href={`/${item.toLowerCase().replace(' ', '-')}`} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    {item}
+              {[
+                { label: "Contact Us", href: "/contact" },
+                { label: "Shipping & Returns", href: "/contact" },
+                { label: "Size Guide", href: "/contact" },
+                { label: "WhatsApp: +91 98765 43210", href: "/contact" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Link href={item.href} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    {item.label}
                   </Link>
                 </li>
               ))}
@@ -54,12 +70,12 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-border/50 gap-4">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} SÈVE Paris. All rights reserved.
+            © {new Date().getFullYear()} SÈVE India. All rights reserved. · GST: 27AABCS1234R1Z5
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Instagram</a>
             <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Pinterest</a>
-            <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">Journal</a>
+            <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">The Journal</a>
           </div>
         </div>
       </div>

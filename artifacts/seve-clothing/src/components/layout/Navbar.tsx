@@ -2,10 +2,12 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Search, ShoppingBag, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useCart } from "@/context/CartContext";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { cartCount, setIsCartOpen } = useCart();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,45 +32,41 @@ export function Navbar() {
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">
-          
-          {/* Mobile Menu Button */}
-          <button 
-            className="md:hidden text-foreground hover:opacity-70 transition-opacity"
+
+          <button
+            className="md:hidden hover:opacity-70 transition-opacity"
             onClick={() => setIsMobileMenuOpen(true)}
           >
             <Menu className="w-5 h-5" />
           </button>
 
-          {/* Desktop Left Nav */}
           <nav className="hidden md:flex items-center gap-8">
             {navLinks.slice(0, 2).map((link) => (
-              <Link 
-                key={link.name} 
+              <Link
+                key={link.name}
                 href={link.href}
                 className="text-xs uppercase tracking-widest hover:text-muted-foreground transition-colors relative group"
               >
                 {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-foreground transition-all duration-300 group-hover:w-full"></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-foreground transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
           </nav>
 
-          {/* Center Logo */}
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 text-2xl tracking-[0.2em] font-serif uppercase">
             SÈVE
           </Link>
 
-          {/* Right Nav & Icons */}
           <div className="flex items-center gap-6 md:gap-8">
             <nav className="hidden md:flex items-center gap-8">
               {navLinks.slice(2).map((link) => (
-                <Link 
-                  key={link.name} 
+                <Link
+                  key={link.name}
                   href={link.href}
                   className="text-xs uppercase tracking-widest hover:text-muted-foreground transition-colors relative group"
                 >
                   {link.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-foreground transition-all duration-300 group-hover:w-full"></span>
+                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-foreground transition-all duration-300 group-hover:w-full" />
                 </Link>
               ))}
             </nav>
@@ -76,21 +74,26 @@ export function Navbar() {
               <button className="hover:opacity-60 transition-opacity" aria-label="Search">
                 <Search className="w-4 h-4 md:w-5 md:h-5" />
               </button>
-              <button className="hover:opacity-60 transition-opacity relative" aria-label="Cart">
+              <button
+                className="hover:opacity-60 transition-opacity relative"
+                aria-label="Cart"
+                onClick={() => setIsCartOpen(true)}
+              >
                 <ShoppingBag className="w-4 h-4 md:w-5 md:h-5" />
-                <span className="absolute -top-1 -right-1.5 bg-foreground text-background text-[9px] w-3.5 h-3.5 flex items-center justify-center rounded-full font-medium">
-                  2
-                </span>
+                {cartCount > 0 && (
+                  <span className="absolute -top-1 -right-1.5 bg-foreground text-background text-[9px] w-3.5 h-3.5 flex items-center justify-center rounded-full font-medium">
+                    {cartCount}
+                  </span>
+                )}
               </button>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -98,10 +101,7 @@ export function Navbar() {
           >
             <div className="flex justify-between items-center mb-16">
               <span className="text-xl tracking-[0.2em] font-serif uppercase">SÈVE</span>
-              <button 
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="hover:opacity-70 transition-opacity p-2 -mr-2"
-              >
+              <button onClick={() => setIsMobileMenuOpen(false)} className="hover:opacity-70 transition-opacity p-2 -mr-2">
                 <X className="w-6 h-6" />
               </button>
             </div>
@@ -113,7 +113,7 @@ export function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.1 }}
                 >
-                  <Link 
+                  <Link
                     href={link.href}
                     className="text-2xl font-serif italic hover:text-muted-foreground transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
