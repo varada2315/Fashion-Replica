@@ -24,15 +24,15 @@ export default function Contact() {
     <div className="w-full min-h-screen bg-background">
       <Navbar />
 
-      <div className="pt-32 pb-6 px-6 md:px-12 max-w-[1200px] mx-auto">
+      <div className="pt-24 sm:pt-32 pb-6 px-4 sm:px-6 md:px-12 max-w-[1200px] mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Get in Touch</p>
-          <h1 className="text-4xl md:text-6xl font-serif italic">Contact Us</h1>
+          <p className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground mb-3">Get in Touch</p>
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif italic">Contact Us</h1>
         </motion.div>
       </div>
 
-      <section className="py-16 px-6 md:px-12 max-w-[1200px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+      <section className="py-12 sm:py-16 px-4 sm:px-6 md:px-12 max-w-[1200px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 sm:gap-16 lg:gap-24">
           
           {/* Contact Info */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="space-y-10">
@@ -94,7 +94,7 @@ export default function Contact() {
 
           {/* Contact Form */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-            <h2 className="font-serif italic text-2xl mb-8">Send a Message</h2>
+            <h2 className="font-serif italic text-2xl mb-6 sm:mb-8">Send a Message</h2>
             {sent && (
               <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-3 text-sm mb-6">
                 Dhanyawad! Your message has been received. We'll respond within 48 hours.
@@ -103,35 +103,35 @@ export default function Contact() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground block mb-2">Name</label>
+                  <label className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground block mb-2">Name</label>
                   <input
                     type="text"
                     required
                     placeholder="Your full name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full bg-transparent border-b border-border py-3 focus:outline-none focus:border-foreground transition-colors text-sm"
+                    className="w-full bg-transparent border-b border-border py-3 focus:outline-none focus:border-foreground transition-colors text-base sm:text-sm"
                   />
                 </div>
                 <div>
-                  <label className="text-xs uppercase tracking-widest text-muted-foreground block mb-2">Email</label>
+                  <label className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground block mb-2">Email</label>
                   <input
                     type="email"
                     required
                     placeholder="your@email.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full bg-transparent border-b border-border py-3 focus:outline-none focus:border-foreground transition-colors text-sm"
+                    className="w-full bg-transparent border-b border-border py-3 focus:outline-none focus:border-foreground transition-colors text-base sm:text-sm"
                   />
                 </div>
               </div>
               <div>
-                <label className="text-xs uppercase tracking-widest text-muted-foreground block mb-2">Subject</label>
+                <label className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground block mb-2">Subject</label>
                 <select
                   value={form.subject}
                   onChange={(e) => setForm({ ...form, subject: e.target.value })}
                   required
-                  className="w-full bg-transparent border-b border-border py-3 focus:outline-none focus:border-foreground transition-colors text-sm text-foreground"
+                  className="w-full bg-transparent border-b border-border py-3 focus:outline-none focus:border-foreground transition-colors text-base sm:text-sm text-foreground"
                 >
                   <option value="">Select a topic</option>
                   <option>Order Enquiry</option>
@@ -143,19 +143,19 @@ export default function Contact() {
                 </select>
               </div>
               <div>
-                <label className="text-xs uppercase tracking-widest text-muted-foreground block mb-2">Message</label>
+                <label className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground block mb-2">Message</label>
                 <textarea
                   rows={5}
                   required
                   placeholder="Tell us how we can help..."
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full bg-transparent border-b border-border py-3 focus:outline-none focus:border-foreground transition-colors text-sm resize-none"
+                  className="w-full bg-transparent border-b border-border py-3 focus:outline-none focus:border-foreground transition-colors text-base sm:text-sm resize-none"
                 />
               </div>
               <button
                 type="submit"
-                className="bg-foreground text-background px-10 py-4 text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors"
+                className="w-full sm:w-auto bg-foreground text-background px-10 py-4 text-[11px] sm:text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors"
               >
                 Send Message
               </button>

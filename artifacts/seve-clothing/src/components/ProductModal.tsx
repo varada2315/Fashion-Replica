@@ -53,11 +53,11 @@ export function ProductModal() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="p-8 md:p-12 flex flex-col justify-between">
+                <div className="p-6 sm:p-8 md:p-12 flex flex-col justify-between">
                   <div>
                     <div className="flex justify-between items-start mb-8">
                       <div>
-                        <p className="text-xs uppercase tracking-widest text-muted-foreground mb-2">{selectedProduct.category}</p>
+                        <p className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground mb-2">{selectedProduct.category}</p>
                         <h2 className="text-2xl md:text-3xl font-serif italic">{selectedProduct.name}</h2>
                       </div>
                       <button onClick={handleClose} className="hover:opacity-60 transition-opacity p-1 -mr-1 -mt-1">
@@ -72,7 +72,7 @@ export function ProductModal() {
                     </p>
 
                     <div className="mb-8">
-                      <p className="text-xs uppercase tracking-widest font-medium mb-4">Select Size</p>
+                      <p className="text-[11px] sm:text-xs uppercase tracking-widest font-medium mb-4">Select Size</p>
                       <div className="flex gap-3 flex-wrap">
                         {sizes.map((s) => (
                           <button
@@ -89,7 +89,7 @@ export function ProductModal() {
                         ))}
                       </div>
                       {!selectedSize && (
-                        <p className="text-xs text-muted-foreground mt-2">Please select a size</p>
+                        <p className="text-[11px] sm:text-xs text-muted-foreground mt-2">Please select a size</p>
                       )}
                     </div>
                   </div>
@@ -97,7 +97,7 @@ export function ProductModal() {
                   <button
                     onClick={handleAddToCart}
                     disabled={!selectedSize}
-                    className={`w-full py-4 text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-3 transition-all duration-300 ${
+                    className={`w-full py-4 text-[11px] sm:text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-3 transition-all duration-300 ${
                       added
                         ? "bg-green-700 text-white"
                         : selectedSize

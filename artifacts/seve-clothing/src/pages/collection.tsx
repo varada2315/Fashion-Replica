@@ -14,9 +14,13 @@ const PRODUCTS: Product[] = [
   { id: 7, name: "Mulmul Linen Kurta Set", category: "Kurtas", price: "₹6,800", priceNum: 6800, img: "https://images.unsplash.com/photo-1550639525-c97d455acf70?q=80&w=800", description: "Lightweight mulmul cotton perfect for Indian summers. Pair with matching palazzo for a complete look.", sizes: ["XS","S","M","L","XL","XXL"] },
   { id: 8, name: "Phulkari Embroidered Cape", category: "Outerwear", price: "₹16,500", priceNum: 16500, img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=800", description: "Traditional Punjabi phulkari embroidery meets contemporary cape silhouette. Each stitch placed by hand by artisans from Patiala.", sizes: ["XS","S","M","L","XL"] },
   { id: 9, name: "Kalamkari Print Maxi", category: "Dresses", price: "₹9,200", priceNum: 9200, img: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=800", description: "Hand-painted Kalamkari art from Andhra Pradesh on a flowing maxi silhouette. Each motif tells a story from Hindu mythology.", sizes: ["XS","S","M","L","XL"] },
+  { id: 10, name: "Emerald Tailored Pant", category: "Kids", price: "₹4,800", priceNum: 4800, img: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=800", description: "Tailored emerald cotton with a soft lining and gentle taper. Designed for easy movement and all-day comfort.", sizes: ["2Y","3Y","4Y","5Y","6Y","7Y","8Y","9Y","10Y","11Y","12Y"] },
+  { id: 11, name: "Green Tee Set", category: "Men", price: "₹2,400", priceNum: 2400, img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=800", description: "Soft cotton set designed for all-day ease.", sizes: ["S","M","L","XL","XXL"] },
+  { id: 12, name: "Grey Set", category: "Men", price: "₹2,900", priceNum: 2900, img: "https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=800", description: "Everyday essentials in soft grey cotton.", sizes: ["S","M","L","XL","XXL"] },
+  { id: 13, name: "Grey Essentials", category: "Men", price: "₹3,600", priceNum: 3600, img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=800", description: "Everyday grey essentials for men in breathable cotton.", sizes: ["S","M","L","XL","XXL"] },
 ];
 
-const CATEGORIES = ["All", "Kurtas", "Dresses", "Sarees", "Co-ords", "Tailoring", "Outerwear", "Accessories"];
+const CATEGORIES = ["All", "Kurtas", "Dresses", "Sarees", "Co-ords", "Tailoring", "Outerwear", "Accessories", "Kids", "Men"];
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -33,23 +37,23 @@ export default function Collection() {
     <div className="w-full min-h-screen bg-background">
       <Navbar />
 
-      <div className="pt-28 pb-6 px-6 md:px-12 max-w-[1400px] mx-auto">
+      <div className="pt-24 sm:pt-28 pb-6 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3">SÈVE India</p>
-          <h1 className="text-4xl md:text-6xl font-serif italic mb-3">The Collection</h1>
-          <p className="text-muted-foreground text-sm max-w-lg">
+          <p className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground mb-3">SÈVE India</p>
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif italic mb-3">The Collection</h1>
+          <p className="text-muted-foreground text-sm sm:text-base max-w-lg">
             A curated edit celebrating India's extraordinary textile heritage — from the looms of Banaras to the embroidery traditions of Kashmir.
           </p>
         </motion.div>
       </div>
 
-      <div className="px-6 md:px-12 max-w-[1400px] mx-auto mb-12">
-        <div className="flex gap-6 overflow-x-auto pb-2 scrollbar-hide">
+      <div className="px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto mb-10 sm:mb-12">
+        <div className="flex gap-4 sm:gap-6 overflow-x-auto pb-2 scrollbar-hide">
           {CATEGORIES.map(cat => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`text-xs uppercase tracking-widest whitespace-nowrap pb-2 border-b-2 transition-colors ${
+              className={`text-[11px] sm:text-xs uppercase tracking-widest whitespace-nowrap pb-2 border-b-2 transition-colors ${
                 activeCategory === cat ? "border-foreground text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -59,9 +63,9 @@ export default function Collection() {
         </div>
       </div>
 
-      <div className="px-6 md:px-12 max-w-[1400px] mx-auto pb-24">
+      <div className="px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto pb-20 sm:pb-24">
         <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 sm:gap-x-8 gap-y-12 sm:gap-y-16"
           initial="hidden"
           animate="visible"
           variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
@@ -79,14 +83,14 @@ export default function Collection() {
                   alt={product.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute bottom-0 left-0 right-0 bg-background/90 py-3 px-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <p className="text-xs uppercase tracking-widest text-center">Quick View</p>
+                <div className="absolute bottom-0 left-0 right-0 bg-background/90 py-3 px-4 translate-y-0 sm:translate-y-full sm:group-hover:translate-y-0 transition-transform duration-300">
+                  <p className="text-[11px] sm:text-xs uppercase tracking-widest text-center">Quick View</p>
                 </div>
               </div>
               <div className="flex justify-between items-start">
                 <div>
-                  <h3 className="font-serif text-base mb-1">{product.name}</h3>
-                  <p className="text-xs uppercase tracking-widest text-muted-foreground">{product.category}</p>
+                  <h3 className="font-serif text-base sm:text-lg mb-1">{product.name}</h3>
+                  <p className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground">{product.category}</p>
                 </div>
                 <span className="text-sm font-medium">{product.price}</span>
               </div>

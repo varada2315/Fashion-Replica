@@ -75,7 +75,7 @@ export function PaymentModal() {
             <div className="bg-background w-full sm:max-w-lg max-h-[95vh] overflow-y-auto shadow-2xl">
 
               {step === "success" ? (
-                <div className="flex flex-col items-center justify-center py-20 px-8 text-center gap-6">
+                <div className="flex flex-col items-center justify-center py-16 sm:py-20 px-6 sm:px-8 text-center gap-6">
                   <motion.div
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
@@ -85,39 +85,39 @@ export function PaymentModal() {
                   </motion.div>
                   <div>
                     <h2 className="text-2xl font-serif italic mb-3">Order Confirmed!</h2>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm sm:text-base text-muted-foreground">
                       Dhanyawad for shopping with SÈVE. Your order will be delivered within 5–7 business days across India.
                     </p>
-                    <p className="text-xs text-muted-foreground mt-2">Order confirmation sent to your email.</p>
+                    <p className="text-[11px] sm:text-xs text-muted-foreground mt-2">Order confirmation sent to your email.</p>
                   </div>
                   <button
                     onClick={() => { handleClose(); }}
-                    className="bg-foreground text-background px-10 py-3 text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors"
+                    className="bg-foreground text-background px-10 py-3 text-[11px] sm:text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors"
                   >
                     Continue Shopping
                   </button>
                 </div>
               ) : (
                 <>
-                  <div className="flex justify-between items-center px-6 py-5 border-b border-border">
+                  <div className="flex justify-between items-center px-5 sm:px-6 py-4 sm:py-5 border-b border-border">
                     <div>
                       <h2 className="text-sm uppercase tracking-[0.2em] font-medium">Secure Checkout</h2>
-                      <p className="text-xs text-muted-foreground mt-0.5">All payments are encrypted & secure</p>
+                      <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">All payments are encrypted & secure</p>
                     </div>
                     <button onClick={handleClose} className="hover:opacity-60 transition-opacity">
                       <X className="w-5 h-5" />
                     </button>
                   </div>
 
-                  <div className="px-6 py-4 bg-muted/40 border-b border-border">
+                  <div className="px-5 sm:px-6 py-3 sm:py-4 bg-muted/40 border-b border-border">
                     <div className="flex justify-between text-sm">
                       <span className="text-muted-foreground">{cart.reduce((s, i) => s + i.quantity, 0)} item(s)</span>
                       <span className="font-medium">₹{cartTotal.toLocaleString("en-IN")}</span>
                     </div>
                   </div>
 
-                  <div className="px-6 py-6 space-y-3">
-                    <p className="text-xs uppercase tracking-widest font-medium text-muted-foreground mb-4">Choose Payment Method</p>
+                  <div className="px-5 sm:px-6 py-5 sm:py-6 space-y-3">
+                    <p className="text-[11px] sm:text-xs uppercase tracking-widest font-medium text-muted-foreground mb-4">Choose Payment Method</p>
 
                     {/* UPI */}
                     <div className={`border transition-all ${method === "upi" ? "border-foreground" : "border-border hover:border-foreground/40"}`}>
@@ -136,7 +136,7 @@ export function PaymentModal() {
                       </button>
                       {method === "upi" && (
                         <div className="px-4 pb-4 space-y-4">
-                          <div className="grid grid-cols-4 gap-2">
+                          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             {UPI_APPS.map((app) => (
                               <button
                                 key={app.name}
@@ -148,19 +148,19 @@ export function PaymentModal() {
                             ))}
                           </div>
                           <div>
-                            <p className="text-xs text-muted-foreground mb-2">Or enter UPI ID</p>
+                            <p className="text-[11px] sm:text-xs text-muted-foreground mb-2">Or enter UPI ID</p>
                             <input
                               type="text"
                               placeholder="yourname@upi"
                               value={upiId}
                               onChange={(e) => setUpiId(e.target.value)}
-                              className="w-full border border-border px-3 py-2.5 text-sm focus:outline-none focus:border-foreground bg-transparent"
+                              className="w-full border border-border px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:border-foreground bg-transparent"
                             />
                           </div>
                           <button
                             onClick={handlePay}
                             disabled={loading || (!upiApp && !upiId)}
-                            className="w-full bg-foreground text-background py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors disabled:opacity-40"
+                            className="w-full bg-foreground text-background py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors disabled:opacity-40"
                           >
                             {loading ? "Processing..." : `Pay ₹${cartTotal.toLocaleString("en-IN")}`}
                           </button>
@@ -192,22 +192,22 @@ export function PaymentModal() {
                             placeholder="Card Number"
                             value={card.number}
                             onChange={(e) => setCard({ ...card, number: formatCard(e.target.value) })}
-                            className="w-full border border-border px-3 py-2.5 text-sm focus:outline-none focus:border-foreground bg-transparent"
+                            className="w-full border border-border px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:border-foreground bg-transparent"
                           />
                           <input
                             type="text"
                             placeholder="Cardholder Name"
                             value={card.name}
                             onChange={(e) => setCard({ ...card, name: e.target.value })}
-                            className="w-full border border-border px-3 py-2.5 text-sm focus:outline-none focus:border-foreground bg-transparent"
+                            className="w-full border border-border px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:border-foreground bg-transparent"
                           />
-                          <div className="grid grid-cols-2 gap-3">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <input
                               type="text"
                               placeholder="MM/YY"
                               value={card.expiry}
                               onChange={(e) => setCard({ ...card, expiry: formatExpiry(e.target.value) })}
-                              className="border border-border px-3 py-2.5 text-sm focus:outline-none focus:border-foreground bg-transparent"
+                              className="border border-border px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:border-foreground bg-transparent"
                             />
                             <input
                               type="password"
@@ -215,13 +215,13 @@ export function PaymentModal() {
                               maxLength={3}
                               value={card.cvv}
                               onChange={(e) => setCard({ ...card, cvv: e.target.value.replace(/\D/g, "").slice(0, 3) })}
-                              className="border border-border px-3 py-2.5 text-sm focus:outline-none focus:border-foreground bg-transparent"
+                              className="border border-border px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:border-foreground bg-transparent"
                             />
                           </div>
                           <button
                             onClick={handlePay}
                             disabled={loading || !card.number || !card.name || !card.expiry || !card.cvv}
-                            className="w-full bg-foreground text-background py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors disabled:opacity-40"
+                            className="w-full bg-foreground text-background py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors disabled:opacity-40"
                           >
                             {loading ? "Processing..." : `Pay ₹${cartTotal.toLocaleString("en-IN")}`}
                           </button>
@@ -251,7 +251,7 @@ export function PaymentModal() {
                           <select
                             value={selectedBank}
                             onChange={(e) => setSelectedBank(e.target.value)}
-                            className="w-full border border-border px-3 py-2.5 text-sm focus:outline-none focus:border-foreground bg-background"
+                            className="w-full border border-border px-3 py-2.5 text-base sm:text-sm focus:outline-none focus:border-foreground bg-background"
                           >
                             <option value="">Select your bank</option>
                             {BANKS.map((b) => <option key={b} value={b}>{b}</option>)}
@@ -259,7 +259,7 @@ export function PaymentModal() {
                           <button
                             onClick={handlePay}
                             disabled={loading || !selectedBank}
-                            className="w-full bg-foreground text-background py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors disabled:opacity-40"
+                            className="w-full bg-foreground text-background py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors disabled:opacity-40"
                           >
                             {loading ? "Redirecting to bank..." : `Pay ₹${cartTotal.toLocaleString("en-IN")}`}
                           </button>
@@ -286,13 +286,13 @@ export function PaymentModal() {
                       </button>
                       {method === "cod" && (
                         <div className="px-4 pb-4 space-y-3">
-                          <p className="text-xs text-muted-foreground bg-muted/50 p-3">
+                          <p className="text-[11px] sm:text-xs text-muted-foreground bg-muted/50 p-3">
                             Cash on Delivery is available for orders up to ₹50,000 across India. An additional handling fee of ₹49 may apply.
                           </p>
                           <button
                             onClick={handlePay}
                             disabled={loading}
-                            className="w-full bg-foreground text-background py-3.5 text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors disabled:opacity-40"
+                            className="w-full bg-foreground text-background py-3.5 text-[11px] sm:text-xs uppercase tracking-[0.2em] hover:bg-foreground/80 transition-colors disabled:opacity-40"
                           >
                             {loading ? "Placing Order..." : "Confirm Order (COD)"}
                           </button>
@@ -301,8 +301,8 @@ export function PaymentModal() {
                     </div>
                   </div>
 
-                  <div className="px-6 pb-6 text-center">
-                    <p className="text-[10px] text-muted-foreground">
+                  <div className="px-5 sm:px-6 pb-6 text-center">
+                    <p className="text-xs sm:text-[10px] text-muted-foreground">
                       🔒 256-bit SSL encrypted · RBI compliant · All transactions are secure
                     </p>
                   </div>

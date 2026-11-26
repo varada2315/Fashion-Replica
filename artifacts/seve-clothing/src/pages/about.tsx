@@ -13,7 +13,7 @@ export default function About() {
       <Navbar />
 
       {/* Hero */}
-      <section className="relative w-full h-[70vh] overflow-hidden">
+      <section className="relative w-full h-[60vh] sm:h-[70vh] overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2000&auto=format&fit=crop"
           alt="About SÈVE"
@@ -23,13 +23,13 @@ export default function About() {
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-6">
           <motion.p
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }}
-            className="text-xs uppercase tracking-widest mb-4 text-white/70"
+            className="text-[11px] sm:text-xs uppercase tracking-widest mb-4 text-white/70"
           >
             Our Story
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2 }}
-            className="text-5xl md:text-7xl font-serif italic"
+            className="text-4xl sm:text-5xl md:text-7xl font-serif italic"
           >
             Rooted in India
           </motion.h1>
@@ -37,12 +37,12 @@ export default function About() {
       </section>
 
       {/* Founder Story */}
-      <section className="py-24 px-6 md:px-12 max-w-[1200px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-center">
+      <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 max-w-[1200px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 sm:gap-16 md:gap-24 items-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-            <p className="text-xs uppercase tracking-widest text-muted-foreground mb-6">Founded 2019 · Mumbai</p>
-            <h2 className="text-3xl md:text-4xl font-serif italic mb-8">The House of SÈVE</h2>
-            <div className="space-y-5 text-muted-foreground text-sm leading-relaxed">
+            <p className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground mb-6">Founded 2019 · Mumbai</p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif italic mb-6 sm:mb-8">The House of SÈVE</h2>
+            <div className="space-y-5 text-muted-foreground text-sm sm:text-base leading-relaxed">
               <p>
                 SÈVE was born in a small studio in Bandra, Mumbai, from a belief that India's extraordinary textile traditions deserve the same reverence as the ateliers of Paris or Milan.
               </p>
@@ -68,15 +68,15 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="py-24 bg-muted/30 px-6 md:px-12">
+      <section className="py-16 sm:py-24 bg-muted/30 px-4 sm:px-6 md:px-12">
         <div className="max-w-[1200px] mx-auto">
           <motion.h2
             initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-            className="text-xs uppercase tracking-widest text-muted-foreground text-center mb-16"
+            className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground text-center mb-12 sm:mb-16"
           >
             Our Pillars
           </motion.h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12">
             {[
               {
                 title: "Craft First",
@@ -103,8 +103,8 @@ export default function About() {
                 className="text-center"
               >
                 <div className="text-4xl mb-6">{value.icon}</div>
-                <h3 className="font-serif italic text-xl mb-4">{value.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{value.desc}</p>
+                <h3 className="font-serif italic text-lg sm:text-xl mb-4">{value.title}</h3>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{value.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -112,7 +112,7 @@ export default function About() {
       </section>
 
       {/* Atelier */}
-      <section className="py-24 px-6 md:px-12 max-w-[1200px] mx-auto">
+      <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 max-w-[1200px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="aspect-video overflow-hidden">
             <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=1000&auto=format&fit=crop" alt="Mumbai Atelier" className="w-full h-full object-cover" />
@@ -123,10 +123,10 @@ export default function About() {
         </div>
         <motion.div
           initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}
-          className="text-center max-w-2xl mx-auto mt-16"
+          className="text-center max-w-2xl mx-auto mt-12 sm:mt-16"
         >
-          <h2 className="text-3xl md:text-4xl font-serif italic mb-6">The Mumbai Atelier</h2>
-          <p className="text-muted-foreground text-sm leading-relaxed">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif italic mb-4 sm:mb-6">The Mumbai Atelier</h2>
+          <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
             Our 4,000 sq ft studio in Bandra Kurla Complex is where concept meets craft. Here, our in-house team of pattern makers, hand embroiderers, and draping specialists bring each collection to life — working side by side with the artisan communities we support across India.
           </p>
         </motion.div>

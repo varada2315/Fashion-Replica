@@ -28,14 +28,14 @@ export function CartDrawer() {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="fixed right-0 top-0 h-full w-full max-w-md z-[110] bg-background flex flex-col shadow-2xl"
           >
-            <div className="flex justify-between items-center px-8 py-6 border-b border-border">
+            <div className="flex justify-between items-center px-5 sm:px-8 py-5 sm:py-6 border-b border-border">
               <h2 className="text-sm uppercase tracking-[0.2em] font-medium">Your Bag ({cart.reduce((s,i) => s + i.quantity, 0)})</h2>
               <button onClick={() => setIsCartOpen(false)} className="hover:opacity-60 transition-opacity">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-8 py-6">
+            <div className="flex-1 overflow-y-auto px-5 sm:px-8 py-5 sm:py-6">
               {cart.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center gap-6">
                   <ShoppingBag className="w-12 h-12 text-muted-foreground/40" />
@@ -80,7 +80,7 @@ export function CartDrawer() {
             </div>
 
             {cart.length > 0 && (
-              <div className="px-8 py-6 border-t border-border space-y-4">
+              <div className="px-5 sm:px-8 py-5 sm:py-6 border-t border-border space-y-4">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Subtotal</span>
                   <span className="font-medium">₹{cartTotal.toLocaleString("en-IN")}</span>

@@ -65,28 +65,28 @@ export default function Press() {
     <div className="w-full min-h-screen bg-background">
       <Navbar />
 
-      <div className="pt-32 pb-6 px-6 md:px-12 max-w-[1400px] mx-auto">
+      <div className="pt-24 sm:pt-32 pb-6 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3">In The News</p>
-          <h1 className="text-4xl md:text-6xl font-serif italic mb-3">Press</h1>
-          <p className="text-muted-foreground text-sm max-w-lg">
+          <p className="text-[11px] sm:text-xs uppercase tracking-widest text-muted-foreground mb-3">In The News</p>
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-serif italic mb-3">Press</h1>
+          <p className="text-muted-foreground text-sm sm:text-base max-w-lg">
             Selected coverage from India's leading fashion and lifestyle publications.
           </p>
         </motion.div>
       </div>
 
       {/* As Seen In */}
-      <section className="py-12 border-y border-border overflow-hidden">
-        <div className="flex gap-12 items-center animate-[marquee_20s_linear_infinite] whitespace-nowrap px-8">
+      <section className="py-10 sm:py-12 border-y border-border overflow-hidden">
+        <div className="flex gap-10 sm:gap-12 items-center animate-[marquee_20s_linear_infinite] whitespace-nowrap px-4 sm:px-8">
           {[...AS_SEEN_IN, ...AS_SEEN_IN].map((pub, i) => (
-            <span key={i} className="text-sm uppercase tracking-widest text-muted-foreground flex-shrink-0 font-medium">{pub}</span>
+            <span key={i} className="text-[11px] sm:text-sm uppercase tracking-widest text-muted-foreground flex-shrink-0 font-medium">{pub}</span>
           ))}
         </div>
       </section>
 
       {/* Press Grid */}
-      <section className="py-24 px-6 md:px-12 max-w-[1400px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+      <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-12 max-w-[1400px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
           {PRESS_FEATURES.map((item, i) => (
             <motion.article
               key={i}
@@ -105,12 +105,12 @@ export default function Press() {
               </div>
               <div className="space-y-2">
                 <div className="flex items-center gap-3">
-                  <span className="text-[10px] uppercase tracking-widest px-2 py-0.5 bg-foreground/5 text-muted-foreground">{item.category}</span>
-                  <span className="text-[10px] text-muted-foreground">{item.issue}</span>
+                  <span className="text-[11px] sm:text-[10px] uppercase tracking-widest px-2 py-0.5 bg-foreground/5 text-muted-foreground">{item.category}</span>
+                  <span className="text-[11px] sm:text-[10px] text-muted-foreground">{item.issue}</span>
                 </div>
-                <p className="text-xs uppercase tracking-widest font-semibold">{item.publication}</p>
-                <h3 className="font-serif italic text-lg leading-snug group-hover:text-muted-foreground transition-colors">{item.headline}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{item.excerpt}</p>
+                <p className="text-[11px] sm:text-xs uppercase tracking-widest font-semibold">{item.publication}</p>
+                <h3 className="font-serif italic text-base sm:text-lg leading-snug group-hover:text-muted-foreground transition-colors">{item.headline}</h3>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed line-clamp-3">{item.excerpt}</p>
               </div>
             </motion.article>
           ))}
@@ -118,14 +118,14 @@ export default function Press() {
       </section>
 
       {/* Press Contact */}
-      <section className="py-20 bg-muted/30 px-6 text-center">
+      <section className="py-16 sm:py-20 bg-muted/30 px-4 sm:px-6 text-center">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-          <h2 className="text-2xl md:text-3xl font-serif italic mb-4">Press Enquiries</h2>
-          <p className="text-sm text-muted-foreground mb-6">For press samples, interviews, and media partnerships:</p>
-          <a href="mailto:press@seveindia.com" className="text-sm border-b border-foreground pb-1 hover:opacity-70 transition-opacity">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-serif italic mb-4">Press Enquiries</h2>
+          <p className="text-sm sm:text-base text-muted-foreground mb-6">For press samples, interviews, and media partnerships:</p>
+          <a href="mailto:press@seveindia.com" className="text-sm sm:text-base border-b border-foreground pb-1 hover:opacity-70 transition-opacity">
             press@seveindia.com
           </a>
-          <p className="text-xs text-muted-foreground mt-4">Response within 48 hours · Mumbai, India</p>
+          <p className="text-[11px] sm:text-xs text-muted-foreground mt-4">Response within 48 hours · Mumbai, India</p>
         </motion.div>
       </section>
 

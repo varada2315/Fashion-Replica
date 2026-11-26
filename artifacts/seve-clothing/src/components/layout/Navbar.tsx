@@ -17,6 +17,13 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
+
   const navLinks = [
     { name: "Collection", href: "/collection" },
     { name: "About", href: "/about" },
@@ -28,36 +35,43 @@ export function Navbar() {
     <>
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-          isScrolled ? "bg-background/95 backdrop-blur-sm shadow-sm py-4" : "bg-transparent py-6"
+          isScrolled
+            ? "bg-background/95 backdrop-blur-sm shadow-sm py-3 sm:py-4"
+            : "bg-transparent py-4 sm:py-6"
         }`}
       >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 flex items-center justify-between">
+        <div className="relative max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 flex items-center gap-2">
+          <div className="flex flex-1 items-center">
+            <button
+              className="md:hidden hover:opacity-70 transition-opacity p-2 -ml-2"
+              onClick={() => setIsMobileMenuOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu className="w-6 h-6" />
+            </button>
 
-          <button
-            className="md:hidden hover:opacity-70 transition-opacity"
-            onClick={() => setIsMobileMenuOpen(true)}
+            <nav className="hidden md:flex items-center gap-8">
+              {navLinks.slice(0, 2).map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className="text-xs uppercase tracking-widest hover:text-muted-foreground transition-colors relative group"
+                >
+                  {link.name}
+                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-foreground transition-all duration-300 group-hover:w-full" />
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <Link
+            href="/"
+            className="flex-none text-center text-lg sm:text-2xl tracking-[0.16em] sm:tracking-[0.2em] font-serif uppercase md:absolute md:left-1/2 md:-translate-x-1/2"
           >
-            <Menu className="w-5 h-5" />
-          </button>
-
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.slice(0, 2).map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-xs uppercase tracking-widest hover:text-muted-foreground transition-colors relative group"
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-foreground transition-all duration-300 group-hover:w-full" />
-              </Link>
-            ))}
-          </nav>
-
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2 text-2xl tracking-[0.2em] font-serif uppercase">
             SÈVE
           </Link>
 
-          <div className="flex items-center gap-6 md:gap-8">
+          <div className="flex flex-1 items-center justify-end gap-6 md:gap-8">
             <nav className="hidden md:flex items-center gap-8">
               {navLinks.slice(2).map((link) => (
                 <Link
@@ -70,18 +84,18 @@ export function Navbar() {
                 </Link>
               ))}
             </nav>
-            <div className="flex items-center gap-4">
-              <button className="hover:opacity-60 transition-opacity" aria-label="Search">
-                <Search className="w-4 h-4 md:w-5 md:h-5" />
+            <div className="flex items-center gap-2 sm:gap-4">
+              <button className="hover:opacity-60 transition-opacity p-2" aria-label="Search">
+                <Search className="w-5 h-5" />
               </button>
               <button
-                className="hover:opacity-60 transition-opacity relative"
+                className="hover:opacity-60 transition-opacity relative p-2"
                 aria-label="Cart"
                 onClick={() => setIsCartOpen(true)}
               >
-                <ShoppingBag className="w-4 h-4 md:w-5 md:h-5" />
+                <ShoppingBag className="w-5 h-5" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1.5 bg-foreground text-background text-[9px] w-3.5 h-3.5 flex items-center justify-center rounded-full font-medium">
+                  <span className="absolute -top-0.5 right-1 bg-foreground text-background text-[10px] w-4 h-4 flex items-center justify-center rounded-full font-medium">
                     {cartCount}
                   </span>
                 )}
@@ -97,15 +111,19 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[60] bg-background flex flex-col px-6 py-8"
+            className="fixed inset-0 z-[60] bg-background/95 backdrop-blur-sm flex flex-col px-5 sm:px-6 py-8 overflow-y-auto"
           >
-            <div className="flex justify-between items-center mb-16">
-              <span className="text-xl tracking-[0.2em] font-serif uppercase">SÈVE</span>
-              <button onClick={() => setIsMobileMenuOpen(false)} className="hover:opacity-70 transition-opacity p-2 -mr-2">
-                <X className="w-6 h-6" />
+            <div className="flex justify-between items-center mb-12">
+              <span className="text-lg tracking-[0.18em] font-serif uppercase">SÈVE</span>
+              <button
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="hover:opacity-70 transition-opacity p-2 -mr-2"
+                aria-label="Close menu"
+              >
+                <X className="w-7 h-7" />
               </button>
             </div>
-            <nav className="flex flex-col gap-8">
+            <nav className="flex flex-col gap-6">
               {navLinks.map((link, i) => (
                 <motion.div
                   key={link.name}
@@ -115,7 +133,7 @@ export function Navbar() {
                 >
                   <Link
                     href={link.href}
-                    className="text-2xl font-serif italic hover:text-muted-foreground transition-colors"
+                    className="text-3xl font-serif italic hover:text-muted-foreground transition-colors"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {link.name}

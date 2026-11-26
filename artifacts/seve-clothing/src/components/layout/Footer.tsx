@@ -2,11 +2,11 @@ import { Link } from "wouter";
 
 export function Footer() {
   return (
-    <footer className="bg-background pt-24 pb-12 border-t border-border">
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-16">
+    <footer className="bg-background pt-16 sm:pt-24 pb-10 sm:pb-12 border-t border-border">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 sm:gap-12 md:gap-8 mb-12 sm:mb-16">
           <div className="md:col-span-1">
-            <h2 className="text-3xl font-serif tracking-[0.1em] uppercase mb-6">SÈVE</h2>
+            <h2 className="text-2xl sm:text-3xl font-serif tracking-[0.1em] uppercase mb-6">SÈVE</h2>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               Luxury Indian fashion crafted with intentional design, superior handloom textiles, and direct artisan partnerships across India.
             </p>
